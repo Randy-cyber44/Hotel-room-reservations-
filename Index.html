@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hotel Yaoundé Palace</title>
+<style>
+body { font-family: Arial; text-align: center; background: #eef2f7; }
+form { background: white; width: 90%; max-width: 450px; margin: auto; padding: 20px; border-radius: 10px; }
+input, select { width: 100%; padding: 10px; margin: 8px 0; }
+button { background: #2c3e50; color: white; padding: 12px; width: 100%; border: none; cursor: pointer; }
+.room-info { text-align: left; background: #f9f9f9; padding: 15px; margin: 10px 0; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Hotel Yaoundé Palace</h1>
+<p>Book your room online</p>
+
+<div class="room-info">
+  <h3>Single Room - 20000 FCFA / night</h3>
+  <p>A cozy and comfortable room for one person. Includes a single bed, free Wi-Fi, air conditioning, flat-screen TV, and a private bathroom.</p>
+</div>
+<div class="room-info">
+  <h3>Double Room - 35000 FCFA / night</h3>
+  <p>A spacious room for two people. Includes a double bed, free Wi-Fi, air conditioning, mini-fridge, flat-screen TV, and a private bathroom.</p>
+</div>
+<div class="room-info">
+  <h3>Suite - 60000 FCFA / night</h3>
+  <p>Our luxury suite with a king-size bed, living room area, balcony with city view, free Wi-Fi, air conditioning, mini-bar, and jacuzzi.</p>
+</div>
+
+<form onsubmit="book(event)">
+  <input type="text" id="name" placeholder="Your Full Name" required>
+  <input type="date" id="checkin" required>
+  <input type="date" id="checkout" required>
+  <select id="room">
+    <option>Single Room - 20000 FCFA / night</option>
+    <option>Double Room - 35000 FCFA / night</option>
+    <option>Suite - 60000 FCFA / night</option>
+  </select>
+  <button type="submit">Reserve Now</button>
+</form>
+<p id="result"></p>
+<script>
+function book(e){
+  e.preventDefault();
+  let name = document.getElementById('name').value;
+  let room = document.getElementById('room').value;
+  document.getElementById('result').innerText = "Thank you " + name + "! Your " + room + " is reserved.";
+}
+</script>
+</body>
+</html>
